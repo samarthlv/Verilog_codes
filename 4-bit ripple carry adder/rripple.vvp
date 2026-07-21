@@ -1,0 +1,185 @@
+#! /opt/homebrew/Cellar/icarus-verilog/12.0/bin/vvp
+:ivl_version "12.0 (stable)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/12.0/lib/ivl/system.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/12.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/12.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/12.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/12.0/lib/ivl/va_math.vpi";
+S_0x12bf041c0 .scope module, "tb_ripplecarry_adder_4bit" "tb_ripplecarry_adder_4bit" 2 1;
+ .timescale 0 0;
+v0x60000343df80_0 .var "A", 3 0;
+v0x60000343e010_0 .var "B", 3 0;
+v0x60000343e0a0_0 .var "Cin", 0 0;
+v0x60000343e130_0 .net "Cout", 0 0, L_0x600002d38e70;  1 drivers
+v0x60000343e1c0_0 .net "SUM", 3 0, L_0x600003738aa0;  1 drivers
+S_0x12bf04330 .scope module, "uut" "ripplecarry_adder_4bit" 2 13, 3 2 0, S_0x12bf041c0;
+ .timescale 0 0;
+    .port_info 0 /INPUT 4 "A";
+    .port_info 1 /INPUT 4 "B";
+    .port_info 2 /INPUT 1 "Cin";
+    .port_info 3 /OUTPUT 4 "SUM";
+    .port_info 4 /OUTPUT 1 "Cout";
+L_0x600002d382a0 .functor XOR 1, L_0x600003738000, L_0x6000037380a0, C4<0>, C4<0>;
+L_0x600002d38310 .functor XOR 1, L_0x600002d382a0, v0x60000343e0a0_0, C4<0>, C4<0>;
+L_0x600002d38380 .functor AND 1, L_0x600003738140, L_0x6000037381e0, C4<1>, C4<1>;
+L_0x600002d383f0 .functor AND 1, L_0x600003738280, v0x60000343e0a0_0, C4<1>, C4<1>;
+L_0x600002d38460 .functor OR 1, L_0x600002d38380, L_0x600002d383f0, C4<0>, C4<0>;
+L_0x600002d384d0 .functor AND 1, L_0x600003738320, v0x60000343e0a0_0, C4<1>, C4<1>;
+L_0x600002d38540 .functor OR 1, L_0x600002d38460, L_0x600002d384d0, C4<0>, C4<0>;
+L_0x600002d385b0 .functor XOR 1, L_0x6000037383c0, L_0x600003738460, C4<0>, C4<0>;
+L_0x600002d38620 .functor XOR 1, L_0x600002d385b0, L_0x600002d38540, C4<0>, C4<0>;
+L_0x600002d38690 .functor AND 1, L_0x600003738500, L_0x6000037385a0, C4<1>, C4<1>;
+L_0x600002d38700 .functor AND 1, L_0x600003738640, L_0x600002d38540, C4<1>, C4<1>;
+L_0x600002d38770 .functor OR 1, L_0x600002d38690, L_0x600002d38700, C4<0>, C4<0>;
+L_0x600002d387e0 .functor AND 1, L_0x6000037386e0, L_0x600002d38540, C4<1>, C4<1>;
+L_0x600002d388c0 .functor OR 1, L_0x600002d38770, L_0x600002d387e0, C4<0>, C4<0>;
+L_0x600002d389a0 .functor XOR 1, L_0x600003738780, L_0x600003738820, C4<0>, C4<0>;
+L_0x600002d38850 .functor XOR 1, L_0x600002d389a0, L_0x600002d388c0, C4<0>, C4<0>;
+L_0x600002d38930 .functor AND 1, L_0x6000037388c0, L_0x600003738960, C4<1>, C4<1>;
+L_0x600002d38a10 .functor AND 1, L_0x600003738a00, L_0x600002d388c0, C4<1>, C4<1>;
+L_0x600002d38a80 .functor OR 1, L_0x600002d38930, L_0x600002d38a10, C4<0>, C4<0>;
+L_0x600002d38af0 .functor AND 1, L_0x600003738b40, L_0x600002d388c0, C4<1>, C4<1>;
+L_0x600002d38b60 .functor OR 1, L_0x600002d38a80, L_0x600002d38af0, C4<0>, C4<0>;
+L_0x600002d38bd0 .functor XOR 1, L_0x600003738c80, L_0x600003738d20, C4<0>, C4<0>;
+L_0x600002d38c40 .functor XOR 1, L_0x600002d38bd0, L_0x600002d38b60, C4<0>, C4<0>;
+L_0x600002d38cb0 .functor AND 1, L_0x600003738be0, L_0x600003738dc0, C4<1>, C4<1>;
+L_0x600002d38d20 .functor AND 1, L_0x600003738e60, L_0x600002d38b60, C4<1>, C4<1>;
+L_0x600002d38d90 .functor OR 1, L_0x600002d38cb0, L_0x600002d38d20, C4<0>, C4<0>;
+L_0x600002d38e00 .functor AND 1, L_0x600003738f00, L_0x600002d38b60, C4<1>, C4<1>;
+L_0x600002d38e70 .functor OR 1, L_0x600002d38d90, L_0x600002d38e00, C4<0>, C4<0>;
+v0x60000343c000_0 .net "A", 3 0, v0x60000343df80_0;  1 drivers
+v0x60000343c090_0 .net "B", 3 0, v0x60000343e010_0;  1 drivers
+v0x60000343c120_0 .net "C1", 0 0, L_0x600002d38540;  1 drivers
+v0x60000343c1b0_0 .net "C2", 0 0, L_0x600002d388c0;  1 drivers
+v0x60000343c240_0 .net "C3", 0 0, L_0x600002d38b60;  1 drivers
+v0x60000343c2d0_0 .net "Cin", 0 0, v0x60000343e0a0_0;  1 drivers
+v0x60000343c360_0 .net "Cout", 0 0, L_0x600002d38e70;  alias, 1 drivers
+v0x60000343c3f0_0 .net "SUM", 3 0, L_0x600003738aa0;  alias, 1 drivers
+v0x60000343c480_0 .net *"_ivl_102", 0 0, L_0x600003738e60;  1 drivers
+v0x60000343c510_0 .net *"_ivl_103", 0 0, L_0x600002d38d20;  1 drivers
+v0x60000343c5a0_0 .net *"_ivl_105", 0 0, L_0x600002d38d90;  1 drivers
+v0x60000343c630_0 .net *"_ivl_108", 0 0, L_0x600003738f00;  1 drivers
+v0x60000343c6c0_0 .net *"_ivl_109", 0 0, L_0x600002d38e00;  1 drivers
+v0x60000343c750_0 .net *"_ivl_11", 0 0, L_0x600003738140;  1 drivers
+v0x60000343c7e0_0 .net *"_ivl_13", 0 0, L_0x6000037381e0;  1 drivers
+v0x60000343c870_0 .net *"_ivl_14", 0 0, L_0x600002d38380;  1 drivers
+v0x60000343c900_0 .net *"_ivl_17", 0 0, L_0x600003738280;  1 drivers
+v0x60000343c990_0 .net *"_ivl_18", 0 0, L_0x600002d383f0;  1 drivers
+v0x60000343ca20_0 .net *"_ivl_20", 0 0, L_0x600002d38460;  1 drivers
+v0x60000343cab0_0 .net *"_ivl_23", 0 0, L_0x600003738320;  1 drivers
+v0x60000343cb40_0 .net *"_ivl_24", 0 0, L_0x600002d384d0;  1 drivers
+v0x60000343cbd0_0 .net *"_ivl_3", 0 0, L_0x600003738000;  1 drivers
+v0x60000343cc60_0 .net *"_ivl_31", 0 0, L_0x6000037383c0;  1 drivers
+v0x60000343ccf0_0 .net *"_ivl_33", 0 0, L_0x600003738460;  1 drivers
+v0x60000343cd80_0 .net *"_ivl_34", 0 0, L_0x600002d385b0;  1 drivers
+v0x60000343ce10_0 .net *"_ivl_36", 0 0, L_0x600002d38620;  1 drivers
+v0x60000343cea0_0 .net *"_ivl_39", 0 0, L_0x600003738500;  1 drivers
+v0x60000343cf30_0 .net *"_ivl_41", 0 0, L_0x6000037385a0;  1 drivers
+v0x60000343cfc0_0 .net *"_ivl_42", 0 0, L_0x600002d38690;  1 drivers
+v0x60000343d050_0 .net *"_ivl_45", 0 0, L_0x600003738640;  1 drivers
+v0x60000343d0e0_0 .net *"_ivl_46", 0 0, L_0x600002d38700;  1 drivers
+v0x60000343d170_0 .net *"_ivl_48", 0 0, L_0x600002d38770;  1 drivers
+v0x60000343d200_0 .net *"_ivl_5", 0 0, L_0x6000037380a0;  1 drivers
+v0x60000343d290_0 .net *"_ivl_51", 0 0, L_0x6000037386e0;  1 drivers
+v0x60000343d320_0 .net *"_ivl_52", 0 0, L_0x600002d387e0;  1 drivers
+v0x60000343d3b0_0 .net *"_ivl_59", 0 0, L_0x600003738780;  1 drivers
+v0x60000343d440_0 .net *"_ivl_6", 0 0, L_0x600002d382a0;  1 drivers
+v0x60000343d4d0_0 .net *"_ivl_61", 0 0, L_0x600003738820;  1 drivers
+v0x60000343d560_0 .net *"_ivl_62", 0 0, L_0x600002d389a0;  1 drivers
+v0x60000343d5f0_0 .net *"_ivl_64", 0 0, L_0x600002d38850;  1 drivers
+v0x60000343d680_0 .net *"_ivl_67", 0 0, L_0x6000037388c0;  1 drivers
+v0x60000343d710_0 .net *"_ivl_69", 0 0, L_0x600003738960;  1 drivers
+v0x60000343d7a0_0 .net *"_ivl_70", 0 0, L_0x600002d38930;  1 drivers
+v0x60000343d830_0 .net *"_ivl_73", 0 0, L_0x600003738a00;  1 drivers
+v0x60000343d8c0_0 .net *"_ivl_74", 0 0, L_0x600002d38a10;  1 drivers
+v0x60000343d950_0 .net *"_ivl_76", 0 0, L_0x600002d38a80;  1 drivers
+v0x60000343d9e0_0 .net *"_ivl_79", 0 0, L_0x600003738b40;  1 drivers
+v0x60000343da70_0 .net *"_ivl_8", 0 0, L_0x600002d38310;  1 drivers
+v0x60000343db00_0 .net *"_ivl_80", 0 0, L_0x600002d38af0;  1 drivers
+v0x60000343db90_0 .net *"_ivl_88", 0 0, L_0x600003738c80;  1 drivers
+v0x60000343dc20_0 .net *"_ivl_90", 0 0, L_0x600003738d20;  1 drivers
+v0x60000343dcb0_0 .net *"_ivl_91", 0 0, L_0x600002d38bd0;  1 drivers
+v0x60000343dd40_0 .net *"_ivl_93", 0 0, L_0x600002d38c40;  1 drivers
+v0x60000343ddd0_0 .net *"_ivl_96", 0 0, L_0x600003738be0;  1 drivers
+v0x60000343de60_0 .net *"_ivl_98", 0 0, L_0x600003738dc0;  1 drivers
+v0x60000343def0_0 .net *"_ivl_99", 0 0, L_0x600002d38cb0;  1 drivers
+L_0x600003738000 .part v0x60000343df80_0, 0, 1;
+L_0x6000037380a0 .part v0x60000343e010_0, 0, 1;
+L_0x600003738140 .part v0x60000343df80_0, 0, 1;
+L_0x6000037381e0 .part v0x60000343e010_0, 0, 1;
+L_0x600003738280 .part v0x60000343df80_0, 0, 1;
+L_0x600003738320 .part v0x60000343e010_0, 0, 1;
+L_0x6000037383c0 .part v0x60000343df80_0, 1, 1;
+L_0x600003738460 .part v0x60000343e010_0, 1, 1;
+L_0x600003738500 .part v0x60000343df80_0, 1, 1;
+L_0x6000037385a0 .part v0x60000343e010_0, 1, 1;
+L_0x600003738640 .part v0x60000343df80_0, 1, 1;
+L_0x6000037386e0 .part v0x60000343e010_0, 1, 1;
+L_0x600003738780 .part v0x60000343df80_0, 2, 1;
+L_0x600003738820 .part v0x60000343e010_0, 2, 1;
+L_0x6000037388c0 .part v0x60000343df80_0, 2, 1;
+L_0x600003738960 .part v0x60000343e010_0, 2, 1;
+L_0x600003738a00 .part v0x60000343df80_0, 2, 1;
+L_0x600003738b40 .part v0x60000343e010_0, 2, 1;
+L_0x600003738aa0 .concat8 [ 1 1 1 1], L_0x600002d38310, L_0x600002d38620, L_0x600002d38850, L_0x600002d38c40;
+L_0x600003738c80 .part v0x60000343df80_0, 3, 1;
+L_0x600003738d20 .part v0x60000343e010_0, 3, 1;
+L_0x600003738be0 .part v0x60000343df80_0, 3, 1;
+L_0x600003738dc0 .part v0x60000343e010_0, 3, 1;
+L_0x600003738e60 .part v0x60000343df80_0, 3, 1;
+L_0x600003738f00 .part v0x60000343e010_0, 3, 1;
+    .scope S_0x12bf041c0;
+T_0 ;
+    %vpi_call 2 8 "$dumpfile", "wave.vcd" {0 0 0};
+    %vpi_call 2 9 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x12bf041c0 {0 0 0};
+    %end;
+    .thread T_0;
+    .scope S_0x12bf041c0;
+T_1 ;
+    %vpi_call 2 16 "$monitor", "Time=%0t | A=%b B=%b Cin=%b | SUM=%b Cout=%b", $time, v0x60000343df80_0, v0x60000343e010_0, v0x60000343e0a0_0, v0x60000343e1c0_0, v0x60000343e130_0 {0 0 0};
+    %pushi/vec4 0, 0, 4;
+    %store/vec4 v0x60000343df80_0, 0, 4;
+    %pushi/vec4 0, 0, 4;
+    %store/vec4 v0x60000343e010_0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x60000343e0a0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0x60000343df80_0, 0, 4;
+    %pushi/vec4 3, 0, 4;
+    %store/vec4 v0x60000343e010_0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x60000343e0a0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x60000343df80_0, 0, 4;
+    %pushi/vec4 1, 0, 4;
+    %store/vec4 v0x60000343e010_0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x60000343e0a0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 10, 0, 4;
+    %store/vec4 v0x60000343df80_0, 0, 4;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0x60000343e010_0, 0, 4;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x60000343e0a0_0, 0, 1;
+    %delay 10, 0;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x60000343df80_0, 0, 4;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x60000343e010_0, 0, 4;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x60000343e0a0_0, 0, 1;
+    %delay 10, 0;
+    %vpi_call 2 25 "$stop" {0 0 0};
+    %end;
+    .thread T_1;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "tb_ripplecarry.v";
+    "ripplecarry.v";
